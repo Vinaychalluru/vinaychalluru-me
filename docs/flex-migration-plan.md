@@ -1,7 +1,24 @@
 # Plan: Linux Consumption → Flex Consumption, keeping `vinaychalluru.azurewebsites.net`
 
-Status: **DRAFT, awaiting approval.** No Azure resource has been created, updated or deleted.
+Status: **DEFERRED: pick up later.** No Azure resource has been created, updated or deleted.
 Facts below were gathered with read-only commands on 2026-10-13.
+
+> **Deferred note (2026-11-28).** The plan was written on 2026-10-13 and then paused before Phase 1. The original reason
+> wasn't recorded. These factors, inferred from this plan, make it reasonable to postpone:
+> - **No pressing need.** Y1 costs ≈ $0 at current traffic and Flex is expected to cost ≈ $0–1/month (§7.9). Python 3.12
+>   is supported on Flex until 2028-10-31 (§7.13).
+> - **Production delete with unrecoverable risk.** Phase 3 deletes the production app, with ~5–10 min of downtime. If the
+>   name is taken in the gap, `vinaychalluru.azurewebsites.net` is lost permanently (§7.1).
+> - **Prerequisite worth doing first.** Put a custom domain you own in front of the app (§7.1), so the move no longer
+>   depends on keeping a `*.azurewebsites.net` name.
+> - **Time cost.** The plan needs a multi-day soak (1.11), a rehearsal (Phase 2) and a planned cutover window.
+>
+> **When resuming:**
+> - Phase 0.1 is already done. The scripts, `.funcignore` fix and this doc were merged to `main` in PR #20.
+> - `gh` is now installed and authenticated, so the T-1 note in Phase 3 no longer applies.
+> - The inventory (§2) and app settings are now stale. Redo Phase 0 (0.2–0.6) and refresh §2.
+> - Recheck the CLI version and Flex docs for changes (`flex-migration`, concurrency defaults, pricing).
+> - Update the commit to record in 0.3 (it was 71f5ccf).
 
 ## 0. Summary
 
