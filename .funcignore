@@ -5,5 +5,9 @@ __pycache__
 local.settings.json
 test
 venv
-.venv
-.venv_fastapi
+.venv*
+.migration
+smoke-results
+scripts
+docs
+tests

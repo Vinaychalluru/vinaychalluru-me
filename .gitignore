@@ -139,3 +139,7 @@ __azurite_db*__.json
 .vscode
 .idea
 .DS_Store
+
+# Flex migration: settings backups (contain secrets) and smoke-test output
+.migration/
+smoke-results/
