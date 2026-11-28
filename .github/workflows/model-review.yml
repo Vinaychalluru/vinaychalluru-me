@@ -19,7 +19,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # GitHub disables scheduled workflows in public repos after 60 days without repo activity.
       # Re-enabling this workflow on each monthly run restarts that timer.
