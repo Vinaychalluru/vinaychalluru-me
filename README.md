@@ -7,7 +7,7 @@ Live: [vinaychalluru.azurewebsites.net](https://vinaychalluru.azurewebsites.net)
 ## Tech Stack
 
 - **Backend:** FastAPI (ASGI), Jinja2 templates
-- **RAG chat:** Azure AI Search · Azure OpenAI (`text-embedding-3-small`) · Claude (Anthropic)
+- **RAG chat:** Azure AI Search · Azure OpenAI (`text-embedding-3-small`) · Claude (`claude-sonnet-5-5`). Models are set in app settings and reviewed on a schedule; see [docs/model-lifecycle.md](docs/model-lifecycle.md)
 - **Frontend:** Bootstrap 5, Font Awesome, AOS (Animate on Scroll), marked.js (markdown rendering in chat)
 - **PDF generation:** ReportLab (`generate_resume.py`)
 - **Deployment:** Azure Functions (ASGI wrapper via `function_app.py`)
@@ -28,7 +28,7 @@ vinaychalluru-me/
 ├── rag/                     # RAG pipeline (Azure-only, no Qdrant/Ollama)
 │   ├── _math.py             # Shared cosine_sim()
 │   ├── types.py             # Chunk dataclass
-│   ├── embedder.py          # AzureEmbedder (text-embedding-3-small, 1536-dim)
+│   ├── embedder.py          # AzureEmbedder (deployment, size and API version from app settings)
 │   ├── vector_store.py      # AzureSearchStore (HNSW, retrievable embeddings)
 │   ├── mmr.py               # Maximum Marginal Relevance reranking
 │   ├── llm.py               # ClaudeClient (async streaming)
@@ -82,7 +82,7 @@ pip install -r requirements.txt
     "AzureWebJobsStorage": "",
     "ENVIRONMENT": "development",
     "CLAUDE_API_KEY": "<your-anthropic-api-key>",
-    "CLAUDE_MODEL": "claude-sonnet-4-6",
+    "CLAUDE_MODEL": "claude-sonnet-5-5",
     "AZURE_SEARCH_ENDPOINT": "https://<name>.search.windows.net",
     "AZURE_SEARCH_KEY": "<admin-key>",
     "AZURE_SEARCH_INDEX": "vc-profile",

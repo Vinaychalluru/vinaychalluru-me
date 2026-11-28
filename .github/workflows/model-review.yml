@@ -1,0 +1,47 @@
+# Reminds you to review the hosted models (docs/model-lifecycle.md) and checks that the chat model is still served.
+# Never blocks a deploy: on push/PR it only warns. The monthly run fails when something needs attention,
+# and GitHub emails you about the failed run.
+name: Model review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 4 1 * *'   # 1st of every month, 04:00 UTC
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check review date and chat model
+        env:
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          problems=0
+          flag() { echo "::warning title=Model review::$1"; problems=1; }
+
+          due=$(sed -n 's/^Next review: *\([0-9-]*\).*/\1/p' docs/model-lifecycle.md)
+          [ -n "$due" ] || flag "No 'Next review:' date in docs/model-lifecycle.md"
+          if [ -n "$due" ] && [ "$(date -u +%F)" \> "$due" ]; then
+            flag "Model review overdue since $due. Follow the checklist in docs/model-lifecycle.md."
+          fi
+
+          model=$(sed -n 's/.*environ.get("CLAUDE_MODEL", "\([^"]*\)").*/\1/p' rag/llm.py)
+          if [ -z "$CLAUDE_API_KEY" ]; then
+            echo "::notice::CLAUDE_API_KEY secret not set, so skipping the check that '$model' is still served."
+          else
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://api.anthropic.com/v1/models/$model" \
+              -H "x-api-key: $CLAUDE_API_KEY" -H "anthropic-version: 2023-06-01")
+            case "$code" in
+              200) echo "Chat model '$model' is served." ;;
+              404) flag "Chat model '$model' is no longer served (retired?). Switch it now; see docs/model-lifecycle.md." ;;
+              *)   flag "Could not verify chat model '$model' (HTTP $code). Check the CLAUDE_API_KEY secret." ;;
+            esac
+          fi
+
+          if [ "$problems" = 1 ] && [ "$STRICT" = true ]; then exit 1; fi
