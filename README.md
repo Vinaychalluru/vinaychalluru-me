@@ -172,6 +172,8 @@ python generate_resume.py
 
 Output: `app/staticfiles/about/files/Vinay_AD_AI_Architect.pdf` — commit the PDF after regenerating, then re-run ingest so the index reflects the new content.
 
+Career facts and copy conventions for the site and resume live in [docs/profile-content-guide.md](docs/profile-content-guide.md).
+
 ---
 
 ## Deployment
