@@ -73,7 +73,7 @@ def generate_resume(output_path):
 
     # Header
     content.append(Paragraph("Vinay Kumar Challuru", title_style))
-    content.append(Paragraph("Solution Architect & AI Engineer | Python Expert | Cloud & AI", subtitle_style))
+    content.append(Paragraph("Associate Director | AI Engineer &amp; Solution Architect | Python &middot; Cloud &middot; GenAI", subtitle_style))
 
     # Clickable links in header
     contact_info = (
@@ -89,12 +89,12 @@ def generate_resume(output_path):
     # Professional Summary
     content.append(Paragraph("Professional Summary", section_header_style))
     summary_text = (
-        "Solution Architect and AI Engineer with ~14 years of experience designing cloud-native platforms on Azure, AWS, and GCP. "
-        "Practices Generative AI engineering as a core discipline — building agent-based tooling with Claude SDK, Claude Code CLI, Gemini, "
+        "Associate Director at Illumina with 14+ years as a solution architect and AI engineer, designing cloud-native platforms on Azure, AWS, and GCP. "
+        "Practises generative AI engineering as a core discipline — building agent-based tooling with Claude SDK, Claude Code CLI, Gemini, "
         "and Google AI Studio; designing multi-agent orchestration, fan-out patterns, and RAG pipelines; and applying prompt engineering "
-        "techniques (chain-of-thought, few-shot, system prompting) in production-facing work. Expanding into Azure AI Foundry for enterprise "
-        "Gen AI deployment. Brings a track record of reducing cloud infrastructure costs through deliberate architecture and right-sizing decisions. "
-        "~9 years leading and mentoring engineering teams of 15+, including reskilling 30-40 engineers from .NET to Python. "
+        "techniques (chain-of-thought, few-shot, system prompting) in production. Currently expanding into Azure AI Foundry for enterprise "
+        "generative AI deployment. Brings a track record of reducing cloud infrastructure costs through deliberate architecture and right-sizing decisions. "
+        "10+ years leading and mentoring engineering teams of 15+, including reskilling 30–40 engineers from .NET to Python. "
         "Active in the AI practitioner community through conference and meetup participation."
     )
     content.append(Paragraph(summary_text, normal_style))
@@ -102,11 +102,11 @@ def generate_resume(output_path):
     # Skills & Expertise
     content.append(Paragraph("Skills & Expertise", section_header_style))
     skills = [
-        "<b>AI &amp; Agentic Systems:</b> Claude SDK, Claude Code CLI, Gemini, Google AI Studio, Azure AI Foundry, MCP (Model Context Protocol) integrations, SKILL.md-based capability frameworks, Prompt Engineering (chain-of-thought, few-shot, system prompting), Multi-agent orchestration, Fan-out patterns, RAG pipeline design, Semantic search, Responsible AI guardrails",
-        "<b>Backend & API:</b> Python (Django, FastAPI), RESTful Web Services, Microservices Architecture, Relational Databases (MySQL, SQL Server)",
-        "<b>Infrastructure:</b> Microsoft Azure, AWS & GCP, Serverless Architectures, Containerization (Docker), Linux & Shell Scripting",
-        "<b>Engineering Quality:</b> Code Profiling, Performance Optimization, Load Testing, Gap Analysis",
-        "<b>Leadership:</b> Agile / Scrum, Team Leadership, Stakeholder Management, Technical Mentorship"
+        "<b>AI &amp; Agentic Systems:</b> Claude SDK, Claude Code CLI, Gemini, Google AI Studio, Azure AI Foundry, MCP (Model Context Protocol) integrations, SKILL.md-based capability frameworks, prompt engineering (chain-of-thought, few-shot, system prompting), multi-agent orchestration, fan-out patterns, RAG pipeline design, semantic search, responsible AI guardrails",
+        "<b>Backend & API:</b> Python (Django, FastAPI), RESTful web services, microservices architecture, relational databases (MySQL, SQL Server)",
+        "<b>Infrastructure:</b> Microsoft Azure, AWS &amp; GCP, serverless architectures, containerisation (Docker), Linux &amp; shell scripting",
+        "<b>Engineering Quality:</b> Code profiling, performance optimisation, load testing, gap analysis",
+        "<b>Leadership:</b> Agile / Scrum, team leadership, stakeholder management, technical mentorship"
     ]
     for skill in skills:
         content.append(Paragraph(f"&bull; {skill}", normal_style))
@@ -117,51 +117,58 @@ def generate_resume(output_path):
 
     experiences = [
         {
-            "title": "Solution Architect",
-            "company": "GyanSys - Chennai, India (Jul 2023 - Present)",
+            "title": "Associate Director",
+            "company": "Illumina — Bengaluru, India (Nov 2026 – Present)",
             "bullets": [
-                "Mentored and reskilled 30-40 engineers transitioning from .NET to Python, establishing internal training materials and code review standards for the migration.",
-                "Improved core computation logic performance by 70% using code profiling tools — recognized with a client commendation and Delivery Excellence Award.",
-                "Managed delivery of 3 active Python projects across Azure and AWS in parallel with production support for 2 live applications.",
-                "Architected, deployed, and managed 4 Azure Functions exposing 20+ endpoints, including a SQL Server-backed service serving 200,000+ requests per month and growing.",
-                "Developed Google Looker Studio dashboards replacing static PDF reports with live self-serve operational data, and built Azure alerting and monitoring dashboards for production visibility.",
-                "Contributed to cloud infrastructure cost reduction through architecture right-sizing and resource optimisation across Azure and AWS workloads.",
+                "Leading engineering and architecture initiatives, bringing cloud-native and AI engineering practice to enterprise-scale platforms.",
+            ]
+        },
+        {
+            "title": "Solution Architect",
+            "company": "GyanSys — Chennai, India (Jul 2023 – Nov 2026)",
+            "bullets": [
+                "Mentored and reskilled 30–40 engineers transitioning from .NET to Python, establishing internal training materials and code review standards for the migration.",
+                "Improved core computation logic performance by 70% using code profiling tools — recognised with a client commendation and the Delivery Excellence Award.",
+                "Delivered three concurrent Python projects on Azure and AWS while running production support for two live applications.",
+                "Architected, deployed, and managed four Azure Functions exposing 20+ endpoints, including a SQL Server-backed service serving 200,000+ requests a month.",
+                "Replaced static PDF reports with self-serve Google Looker Studio dashboards, and built Azure alerting and monitoring for production visibility.",
+                "Helped reduce cloud infrastructure costs by right-sizing architecture and resources across Azure and AWS workloads.",
             ]
         },
         {
             "title": "Python Lead Developer",
-            "company": "Solaris Softlabs - Chennai, India (Sep 2022 - Jun 2023)",
+            "company": "Solaris Softlabs — Chennai, India (Sep 2022 – Jun 2023)",
             "bullets": [
                 "Built Python REST API backends for proprietary hospitality platforms, owning authentication, business logic, and database integration.",
-                "Directed technical teams, overseeing project lifecycles and enforcing rigorous code quality standards.",
-                "Strategized with stakeholders to optimize Azure cloud resource management."
+                "Introduced structured code review processes and Python best practices within a team of 5+ engineers, reducing post-release defects.",
+                "Partnered with stakeholders to right-size Azure resources, reducing infrastructure overhead while meeting SLA targets."
             ]
         },
         {
             "title": "Senior Technical Lead",
-            "company": "Kimeka - Chennai, India (Oct 2021 - Aug 2022)",
+            "company": "Kimeka — Chennai, India (Oct 2021 – Aug 2022)",
             "bullets": [
                 "Collaborated with clients to translate business requirements into scalable technical architectures.",
                 "Ran performance profiling workshops for the engineering team and introduced benchmarking standards across critical services.",
-                "Served as the primary technical liaison for client communications within Agile frameworks."
+                "Served as the primary technical liaison for client communication."
             ]
         },
         {
             "title": "Technical Lead",
-            "company": "Future Focus Infotech - Chennai, India (Aug 2019 - Oct 2021)",
+            "company": "Future Focus Infotech — Chennai, India (Aug 2019 – Oct 2021)",
             "bullets": [
-                "Facilitated Agile/Scrum ceremonies while championing industry-leading development best practices.",
-                "Modernized legacy systems through automated validation frameworks and code quality refactoring.",
-                "Built Azure Logic Apps workflows for process automation and SQL-based data extraction pipelines.",
-                "Authored Python automation scripts using pandas to extract, cleanse, and consolidate data, generating formatted Excel reports for business consumption."
+                "Facilitated Agile/Scrum ceremonies and enforced development best practices.",
+                "Modernised legacy systems through automated validation frameworks and code quality refactoring.",
+                "Built process-automation workflows in Azure Logic Apps, along with SQL-based data extraction pipelines.",
+                "Authored Python automation scripts using pandas to extract, cleanse, and consolidate data, generating formatted Excel reports for business users."
             ]
         },
         {
-            "title": "Sr. Developer / Associate",
-            "company": "Cognizant - Chennai, India & Bentonville, AR (Nov 2012 - Aug 2019)",
+            "title": "Programmer Analyst to Senior Associate",
+            "company": "Cognizant — Chennai, India &amp; Bentonville, AR (Nov 2012 – Aug 2019)",
             "bullets": [
-                "Engineered production-grade automation, optimized algorithmic performance, and collaborated with business stakeholders to resolve complex production challenges.",
-                "Led development of production-ready automation scripts and migrated legacy data migration frameworks.",
+                "Built production-grade automation and optimised algorithmic performance for business-critical systems.",
+                "Led development of production-ready automation scripts and modernised legacy data-migration frameworks.",
                 "Collaborated directly with business users in the US (Bentonville, AR) to resolve mission-critical production issues.",
                 "Automated recurring manual activities using Bash scripting, significantly reducing operational overhead."
             ]
@@ -177,16 +184,16 @@ def generate_resume(output_path):
 
     # Education
     content.append(Paragraph("Education", section_header_style))
-    content.append(Paragraph("<b>M.S. Software Engineering</b> - VIT University, Vellore, India", normal_style))
+    content.append(Paragraph("<b>M.S. in Software Engineering</b> — VIT University, Vellore, India", normal_style))
 
     # Key Achievements
     content.append(Paragraph("Key Achievements", section_header_style))
     achievements = [
         "Boosted day-to-day development productivity by <b>~50%</b> through systematic use of Claude, accelerating delivery across concurrent projects.",
-        "Improved Client's core computation logic performance by <b>70%</b> using code profiling tools.",
+        "Improved a client's core computation logic performance by <b>70%</b> through code profiling.",
         "Implemented robust serverless solutions using <b>Azure Functions</b> for critical business workflows.",
-        "Developed automated Shell scripts recognized in the Cognizant Innovation Portfolio.",
-        "Recipient of multiple awards including <b>Delivery Excellence Award</b> and <b>Accountability Award</b>."
+        "Developed automated shell scripts recognised in the Cognizant Innovation Portfolio.",
+        "Recipient of multiple awards, including the <b>Delivery Excellence</b> and <b>Accountability</b> Awards."
     ]
     for ach in achievements:
         content.append(Paragraph(f"&bull; {ach}", normal_style))
@@ -195,5 +202,5 @@ def generate_resume(output_path):
     doc.build(content)
 
 if __name__ == "__main__":
-    generate_resume("app/staticfiles/about/files/Vinay_AI_Architect_Resume.pdf")
+    generate_resume("app/staticfiles/about/files/Vinay_AD_AI_Architect.pdf")
     print("Resume generated successfully.")

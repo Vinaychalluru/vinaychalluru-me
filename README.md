@@ -1,6 +1,6 @@
 # Vinay Challuru — Portfolio Website
 
-Personal portfolio website for Vinay Challuru, Solution Architect & AI Engineer. Built with FastAPI and deployed on Azure Functions.
+Personal portfolio website for Vinay Challuru, Associate Director at Illumina, AI Engineer & Solution Architect. Built with FastAPI and deployed on Azure Functions.
 
 Live: [vinaychalluru.azurewebsites.net](https://vinaychalluru.azurewebsites.net)
 
@@ -170,7 +170,7 @@ pip install reportlab
 python generate_resume.py
 ```
 
-Output: `app/staticfiles/about/files/Vinay_AI_Architect_Resume.pdf` — commit the PDF after regenerating, then re-run ingest so the index reflects the new content.
+Output: `app/staticfiles/about/files/Vinay_AD_AI_Architect.pdf` — commit the PDF after regenerating, then re-run ingest so the index reflects the new content.
 
 ---
 

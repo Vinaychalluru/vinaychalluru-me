@@ -8,7 +8,7 @@ STATIC_DIR = BASE_DIR / "staticfiles"
 TEMPLATES_DIR = BASE_DIR / "templates"
 
 # Resume file
-RESUME_FILENAME = "Vinay_AI_Architect_Resume.pdf"
+RESUME_FILENAME = "Vinay_AD_AI_Architect.pdf"
 RESUME_PATH = STATIC_DIR / "about" / "files" / RESUME_FILENAME
 
 # Favicon
@@ -18,7 +18,7 @@ FAVICON_EXISTS = FAVICON_PATH.exists()
 # Profile data
 PROFILE_DATA = {
     "name": "Vinay Challuru",
-    "title": "Software Engineer",
+    "title": "Associate Director, Illumina",
     "bio": "Passionate about building innovative solutions and learning new technologies.",
     "email": "challuru.vinay@gmail.com",
     "github": "https://github.com/vinaychalluru",
